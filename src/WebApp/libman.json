@@ -3,14 +3,14 @@
   "defaultProvider": "jsdelivr",
   "libraries": [
     {
-      "library": "bootstrap@5.3.5",
+      "library": "bootstrap@5.3.9",
       "destination": "wwwroot/lib/bootstrap/",
       "files": [
         "dist/css/bootstrap.min.css"
       ]
     },
     {
-      "library": "@microsoft/signalr@9.0.6",
+      "library": "@microsoft/signalr@11.0.0",
       "destination": "wwwroot/lib/signalr",
       "files": [
         "dist/browser/signalr.js",
