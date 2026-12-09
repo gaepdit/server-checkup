@@ -70,5 +70,4 @@ internal static class AppSettings
 public class DevOptions
 {
     public bool UseLocalAuth { get; init; }
-    public string? AuthenticatedUser { get; init; }
 }

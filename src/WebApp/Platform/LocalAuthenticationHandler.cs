@@ -16,7 +16,7 @@ internal class LocalAuthenticationHandler(
 
     protected override Task<AuthenticateResult> HandleAuthenticateAsync()
     {
-        var userEmail = AppSettings.DevOptions.AuthenticatedUser;
+        const string userEmail = "example@example.org";
         if (string.IsNullOrEmpty(userEmail))
             return Task.FromResult(AuthenticateResult.Fail("Invalid"));
         var claims = new[] { new Claim(ClaimTypes.Name, userEmail) };
@@ -28,7 +28,8 @@ internal class LocalAuthenticationHandler(
     protected override async Task HandleChallengeAsync(AuthenticationProperties properties)
     {
         await base.HandleChallengeAsync(properties);
-        await Response.BodyWriter.WriteAsync(Encoding.UTF8.GetBytes("Status Code: 403; Forbidden \r\n" +
-                                                                    "To access protected pages, set 'DevOptions.AuthenticatedUser' to an email address in 'appsettings.Development.json' file."));
+        await Response.BodyWriter.WriteAsync(
+            "Status Code: 403; Forbidden \r\n To access protected pages, set 'DevOptions.AuthenticatedUser' to an email address in 'appsettings.Development.json' file."u8
+                .ToArray());
     }
 }
